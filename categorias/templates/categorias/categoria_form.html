@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block titulo %}{% if object %}Modificar{% else %}Nueva{% endif %} categoría{% endblock %}
+{% block contenido %}
+<h1>{% if object %}Modificar categoría{% else %}Nueva categoría{% endif %}</h1>
+<form method="post" class="tarjeta formulario">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Guardar</button>
+</form>
+<a class="btn-blanco" href="{% url 'categorias:listado' torneo.pk %}">Volver a categorías</a>
+{% endblock %}

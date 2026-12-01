@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block titulo %}Registro de organizador{% endblock %}
+{% block contenido %}
+<h1>Registro de organizador</h1>
+<p>Tu solicitud queda pendiente hasta que un administrador la habilite.</p>
+<form method="post" class="tarjeta formulario">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Enviar solicitud</button>
+</form>
+{% endblock %}

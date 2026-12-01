@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block titulo %}{% if object %}Editar{% else %}Crear{% endif %} torneo{% endblock %}
+{% block contenido %}
+<h1>{% if object %}Editar torneo{% else %}Crear torneo{% endif %}</h1>
+<form method="post" class="tarjeta formulario">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Guardar torneo</button>
+</form>
+<a class="btn-blanco" href="{% if object %}{% url 'torneos:gestionar' object.pk %}{% else %}{% url 'organizadores:panel' %}{% endif %}">Volver</a>
+{% endblock %}

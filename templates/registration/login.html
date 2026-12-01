@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block titulo %}Ingresar{% endblock %}
+{% block contenido %}
+<h1>Ingresar</h1>
+<form method="post" class="tarjeta formulario">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Ingresar</button>
+</form>
+<p>¿Sos organizador y todavía no tenés cuenta? <a class="enlace-claro" href="{% url 'organizadores:registro' %}">Registrate acá</a>.</p>
+{% endblock %}

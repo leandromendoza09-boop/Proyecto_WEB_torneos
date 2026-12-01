@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block titulo %}Consulta de inscripción{% endblock %}
+{% block contenido %}
+<h1>Consulta de inscripción</h1>
+<section class="tarjeta datos">
+    <p><strong>Número de gestión:</strong> {{ inscripcion.id }}</p>
+    <p><strong>Competidor:</strong> {{ inscripcion.nombre }} {{ inscripcion.apellido }}</p>
+    <p><strong>Torneo:</strong> {{ inscripcion.categoria.torneo.nombre }}</p>
+    <p><strong>Categoría:</strong> {{ inscripcion.categoria.nombre_corto }}</p>
+    <p><strong>Estado:</strong> {{ inscripcion.get_estado_display }}</p>
+    <p class="ayuda">Guardá la dirección de esta página para volver a consultar tu inscripción.</p>
+</section>
+<a class="btn-blanco" href="{% url 'torneos:lista' %}">Volver al listado</a>
+{% endblock %}

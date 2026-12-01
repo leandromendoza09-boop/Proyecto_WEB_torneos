@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block titulo %}Eliminar torneo{% endblock %}
+{% block contenido %}
+<h1>Eliminar torneo</h1>
+<form method="post" class="tarjeta formulario">
+    {% csrf_token %}
+    <p>¿Seguro que querés eliminar <strong>{{ torneo.nombre }}</strong>? Se eliminan también sus categorías.</p>
+    <button type="submit" class="boton-peligro">Confirmar eliminación</button>
+    <a class="boton-editar" href="{% url 'torneos:gestionar' torneo.pk %}">Cancelar</a>
+</form>
+{% endblock %}

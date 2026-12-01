@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block titulo %}Inicio{% endblock %}
+{% block contenido %}
+<div class="cabecera">
+    <h1>Torneos de Jiu-Jitsu Brasileño</h1>
+    <p>Consultá los torneos, inscribite en tu categoría y seguí el estado de tu inscripción.<br>
+       Las academias organizan sus eventos y gestionan categorías e inscriptos desde su panel.</p>
+</div>
+<section class="tarjeta">
+    <h2>Soy competidor</h2>
+    <p>Elegí un torneo y completá el formulario. No necesitás crear una cuenta.</p>
+    <a href="{% url 'torneos:lista' %}">Ver torneos</a>
+</section>
+<section class="tarjeta">
+    <h2>Soy organizador</h2>
+    {% if user.is_authenticated %}
+        <p>Ingresá a tu panel para administrar torneos, categorías e inscripciones.</p>
+        <a href="{% url 'organizadores:panel' %}">Ir a mi panel</a>
+    {% else %}
+        <p>Pedí tu alta; un administrador de la plataforma la revisa y te habilita.</p>
+        <a href="{% url 'organizadores:registro' %}">Registrarme como organizador</a>
+    {% endif %}
+</section>
+{% endblock %}

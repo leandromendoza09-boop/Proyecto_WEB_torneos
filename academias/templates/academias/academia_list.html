@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block titulo %}Academias{% endblock %}
+{% block contenido %}
+<h1>Academias</h1>
+<form method="get" class="busqueda">
+    <input type="search" name="q" value="{{ request.GET.q }}" placeholder="Buscar por nombre">
+    <button type="submit">Buscar</button>
+    {% if perms.academias.add_academia %}<a class="boton" href="{% url 'academias:nueva' %}">Nueva academia</a>{% endif %}
+</form>
+<div class="tabla-contenedor">
+<table class="tabla">
+    <thead><tr><th>Nombre</th><th>Referente</th><th>Correo</th><th>Última modificación</th><th>Acciones</th></tr></thead>
+    <tbody>
+    {% for academia in object_list %}
+        <tr>
+            <td>{{ academia.nombre }}</td>
+            <td>{{ academia.referente_principal }}</td>
+            <td>{{ academia.correo_institucional|default:"—" }}</td>
+            <td>{{ academia.modificado_en|date:"d/m/Y H:i" }}<br><small>por {{ academia.modificado_por|default:"—" }}</small></td>
+            <td class="acciones">
+                {% if perms.academias.change_academia %}<a class="boton-editar" href="{% url 'academias:editar' academia.pk %}">Editar</a>{% endif %}
+                {% if perms.academias.delete_academia %}<a class="boton-peligro" href="{% url 'academias:eliminar' academia.pk %}">Eliminar</a>{% endif %}
+            </td>
+        </tr>
+    {% empty %}
+        <tr><td colspan="5">No hay academias cargadas.</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+</div>
+{% include "includes/paginacion.html" %}
+{% endblock %}

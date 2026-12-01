@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block titulo %}Torneos{% endblock %}
+{% block contenido %}
+<h1>Próximos torneos</h1>
+<p>Consultá los eventos disponibles e inscribite en tu categoría.</p>
+{% for torneo in torneos %}
+    <article class="tarjeta">
+        <h2><a href="{% url 'torneos:detalle' torneo.pk %}">{{ torneo.nombre }}</a></h2>
+        <p>📅 {{ torneo.fecha_evento|date:"d/m/Y" }} · 📍 {{ torneo.localidad }} · Organiza {{ torneo.academia.nombre }}</p>
+        <a href="{% url 'torneos:detalle' torneo.pk %}">Ver e inscribirse</a>
+    </article>
+{% empty %}
+    <p>Todavía no hay torneos cargados.</p>
+{% endfor %}
+{% endblock %}

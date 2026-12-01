@@ -1,0 +1,23 @@
+<header class="encabezado">
+    <div class="encabezado-contenido">
+        <a class="marca" href="{% url 'home' %}">🥋 Torneos de BJJ</a>
+        <nav class="navegacion">
+            <a href="{% url 'torneos:lista' %}">Torneos</a>
+            {% if perms.organizadores.habilitar_organizador %}<a href="{% url 'organizadores:solicitudes' %}">Organizadores</a>{% endif %}
+            {% if perms.academias.view_academia %}<a href="{% url 'academias:listado' %}">Academias</a>{% endif %}
+            {% if perms.auditoria.view_registroauditoria %}<a href="{% url 'auditoria:listado' %}">Auditoría</a>{% endif %}
+            {% if user.is_staff %}<a href="{% url 'admin:index' %}">Admin</a>{% endif %}
+            {% if user.is_authenticated %}
+                <a class="nav-boton" href="{% url 'organizadores:panel' %}">Mi panel</a>
+                <span class="nav-usuario">{{ user.username }}</span>
+                <form method="post" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button type="submit">Salir</button>
+                </form>
+            {% else %}
+                <a href="{% url 'organizadores:registro' %}">Registrar organizador</a>
+                <a class="nav-boton" href="{% url 'login' %}">Ingresar</a>
+            {% endif %}
+        </nav>
+    </div>
+</header>

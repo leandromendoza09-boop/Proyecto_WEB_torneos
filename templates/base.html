@@ -1,0 +1,19 @@
+{% load static %}<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block titulo %}Torneos de BJJ{% endblock %} · Torneos de BJJ</title>
+    {% block estilos %}<link rel="stylesheet" href="{% static 'css/estilos.css' %}?v=3">{% endblock %}
+</head>
+<body>
+    {% block header %}{% include "includes/header.html" %}{% endblock %}
+
+    <main>
+        {% include "includes/mensajes.html" %}
+        {% block contenido %}{% endblock %}
+    </main>
+
+    {% block footer %}{% include "includes/footer.html" %}{% endblock %}
+</body>
+</html>

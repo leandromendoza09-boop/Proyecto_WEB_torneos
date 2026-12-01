@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block titulo %}Inscripción a {{ torneo.nombre }}{% endblock %}
+{% block contenido %}
+<h1>Inscripción — {{ torneo.nombre }}</h1>
+{% if torneo.inscripciones_abiertas or request.method == "POST" %}
+<form method="post" class="tarjeta formulario">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Confirmar inscripción</button>
+</form>
+{% else %}
+<section class="tarjeta"><p>Las inscripciones de este torneo no están abiertas en este momento.</p></section>
+{% endif %}
+<a class="btn-blanco" href="{% url 'torneos:detalle' torneo.pk %}">Volver al torneo</a>
+{% endblock %}

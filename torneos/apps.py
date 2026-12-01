@@ -2,4 +2,5 @@ from django.apps import AppConfig
 
 
 class TorneosConfig(AppConfig):
-    name = 'torneos'
+    default_auto_field = "django.db.models.BigAutoField"
+    name = "torneos"

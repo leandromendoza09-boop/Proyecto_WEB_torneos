@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block titulo %}Acceso denegado{% endblock %}
+{% block contenido %}
+<h1>Acceso denegado</h1>
+<section class="tarjeta">
+    <p>{% if exception %}{{ exception }}{% else %}No tenés permiso para ver esta página.{% endif %}</p>
+    <a href="{% url 'home' %}">Volver al inicio</a>
+</section>
+{% endblock %}

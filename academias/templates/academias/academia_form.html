@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block titulo %}{% if object %}Editar{% else %}Nueva{% endif %} academia{% endblock %}
+{% block contenido %}
+<h1>{% if object %}Editar academia{% else %}Nueva academia{% endif %}</h1>
+<form method="post" class="tarjeta formulario">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Guardar</button>
+</form>
+<a class="btn-blanco" href="{% url 'academias:listado' %}">Volver al listado</a>
+{% endblock %}

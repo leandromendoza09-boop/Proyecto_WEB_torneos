@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block titulo %}Auditoría{% endblock %}
+{% block contenido %}
+<h1>Registro de auditoría</h1>
+<p>Quién modificó qué y cuándo.</p>
+<form method="get" class="filtros">
+    {% for campo in filtro %}<div><label>{{ campo.label }}</label>{{ campo }}</div>{% endfor %}
+    <button type="submit">Filtrar</button>
+    <a class="boton boton-secundario" href="{% url 'auditoria:listado' %}">Limpiar</a>
+</form>
+<div class="tabla-contenedor">
+<table class="tabla">
+    <thead><tr><th>Fecha y hora</th><th>Usuario</th><th>Acción</th><th>Tabla</th><th>Objeto</th><th>Detalle</th></tr></thead>
+    <tbody>
+    {% for r in registros %}
+        <tr>
+            <td>{{ r.fecha_hora|date:"d/m/Y H:i:s" }}</td>
+            <td>{{ r.usuario_nombre }}</td>
+            <td>{{ r.get_accion_display }}</td>
+            <td>{{ r.modelo }}</td>
+            <td>{{ r.objeto_repr }}</td>
+            <td class="detalle-auditoria">{{ r.detalle|default:"—" }}</td>
+        </tr>
+    {% empty %}
+        <tr><td colspan="6">No hay registros para los filtros elegidos.</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+</div>
+{% include "includes/paginacion.html" %}
+{% endblock %}

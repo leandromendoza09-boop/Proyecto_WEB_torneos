@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block titulo %}Inscripciones de {{ torneo.nombre }}{% endblock %}
+{% block contenido %}
+<h1>Inscripciones — {{ torneo.nombre }}</h1>
+<form method="get" class="busqueda">
+    <input type="search" name="q" value="{{ request.GET.q }}" placeholder="Apellido o DNI">
+    <select name="estado">
+        <option value="">Todos los estados</option>
+        {% for valor, nombre in estados %}<option value="{{ valor }}" {% if estado_actual == valor %}selected{% endif %}>{{ nombre }}</option>{% endfor %}
+    </select>
+    <button type="submit">Filtrar</button>
+</form>
+<div class="tabla-contenedor">
+<table class="tabla">
+    <thead><tr><th>Competidor</th><th>DNI</th><th>Categoría</th><th>Academia</th><th>Estado</th><th>Última modificación</th><th>Acciones</th></tr></thead>
+    <tbody>
+    {% for i in inscripciones %}
+        <tr class="{% if i.estado == 'cancelada' %}fila-inactiva{% endif %}">
+            <td>{{ i.apellido }}, {{ i.nombre }}</td>
+            <td>{{ i.dni }}</td>
+            <td>{{ i.categoria.nombre_corto }}</td>
+            <td>{{ i.academia.nombre }}</td>
+            <td>{{ i.get_estado_display }}</td>
+            <td>{{ i.modificado_en|date:"d/m/Y H:i" }}<br><small>por {{ i.modificado_por|default:"competidor (web)" }}</small></td>
+            <td class="acciones">
+                {% if i.estado == "confirmada" and not torneo.inscripciones_cerradas %}
+                    <a class="boton-editar" href="{% url 'inscripciones:editar' i.pk %}">Editar</a>
+                    <form method="post" action="{% url 'inscripciones:cancelar' i.pk %}">{% csrf_token %}<button type="submit" class="boton-peligro">Cancelar</button></form>
+                {% else %}—{% endif %}
+            </td>
+        </tr>
+    {% empty %}
+        <tr><td colspan="7">No hay inscripciones para mostrar.</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+</div>
+{% include "includes/paginacion.html" %}
+<a class="btn-blanco" href="{% url 'torneos:gestionar' torneo.pk %}">Volver al torneo</a>
+{% endblock %}

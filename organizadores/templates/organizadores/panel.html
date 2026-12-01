@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block titulo %}Mi panel{% endblock %}
+{% block contenido %}
+<h1>Mi panel</h1>
+<p>Sesión iniciada como <strong>{% firstof user.get_full_name user.username %}</strong></p>
+
+{% if organizador %}
+    {% if organizador.esta_habilitado %}
+        <p>Cuenta habilitada — <strong>{{ organizador.academia.nombre }}</strong></p>
+        <h2>Mis torneos</h2>
+        <p><a class="boton" href="{% url 'torneos:nuevo' %}">Crear torneo</a></p>
+        {% for torneo in torneos %}
+            <article class="tarjeta">
+                <h2>{{ torneo.nombre }}</h2>
+                <p>{{ torneo.fecha_evento|date:"d/m/Y" }} · {{ torneo.localidad }}
+                   {% if torneo.inscripciones_cerradas %}· <span class="etiqueta no">Inscripciones cerradas</span>{% endif %}</p>
+                <a href="{% url 'torneos:gestionar' torneo.pk %}">Gestionar torneo</a>
+            </article>
+        {% empty %}
+            <p>Tu academia todavía no tiene torneos.</p>
+        {% endfor %}
+    {% elif organizador.estado == "pendiente" %}
+        <section class="tarjeta"><p><span class="etiqueta espera">Pendiente</span> Tu solicitud está en revisión. Un administrador te va a habilitar.</p></section>
+    {% else %}
+        <section class="tarjeta"><p><span class="etiqueta no">Inhabilitado</span> Tu cuenta de organizador fue inhabilitada. Contactá a un administrador.</p></section>
+    {% endif %}
+{% else %}
+    <section class="tarjeta">
+        <p>Esta cuenta no tiene un perfil de organizador.</p>
+        {% if perms.organizadores.habilitar_organizador %}<a href="{% url 'organizadores:solicitudes' %}">Ir a la gestión de organizadores</a>{% endif %}
+    </section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block titulo %}Eliminar categoría{% endblock %}
+{% block contenido %}
+<h1>Eliminar categoría</h1>
+<form method="post" class="tarjeta formulario">
+    {% csrf_token %}
+    <p>¿Seguro que querés eliminar la categoría <strong>{{ categoria.nombre_corto }}</strong> de {{ categoria.torneo.nombre }}?</p>
+    <p class="ayuda">Si ya tiene inscripciones no se puede eliminar; en ese caso inhabilitala.</p>
+    <button type="submit" class="boton-peligro">Confirmar eliminación</button>
+    <a class="boton-editar" href="{% url 'categorias:listado' categoria.torneo_id %}">Cancelar</a>
+</form>
+{% endblock %}

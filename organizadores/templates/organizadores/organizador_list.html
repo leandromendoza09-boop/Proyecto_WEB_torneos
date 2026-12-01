@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block titulo %}Organizadores{% endblock %}
+{% block contenido %}
+<h1>Organizadores</h1>
+<p>Habilitá o inhabilitá el acceso de los organizadores. Pendientes de revisión: <strong>{{ pendientes }}</strong></p>
+<nav class="pestanas">
+    <a href="{% url 'organizadores:solicitudes' %}" class="{% if not estado_actual %}activa{% endif %}">Todos</a>
+    {% for valor, nombre in estados %}<a href="?estado={{ valor }}" class="{% if estado_actual == valor %}activa{% endif %}">{{ nombre }}</a>{% endfor %}
+</nav>
+<div class="tabla-contenedor">
+<table class="tabla">
+    <thead><tr><th>Usuario</th><th>Academia</th><th>DNI</th><th>Estado</th><th>Último cambio</th><th>Acciones</th></tr></thead>
+    <tbody>
+    {% for o in organizadores %}
+        <tr>
+            <td>{{ o.usuario.get_full_name|default:o.usuario.username }}<br><small>{{ o.usuario.username }} · {{ o.usuario.email }}</small></td>
+            <td>{{ o.academia.nombre }}</td>
+            <td>{{ o.dni }}</td>
+            <td>{% if o.estado == "habilitado" %}<span class="etiqueta ok">{{ o.get_estado_display }}</span>{% elif o.estado == "pendiente" %}<span class="etiqueta espera">{{ o.get_estado_display }}</span>{% else %}<span class="etiqueta no">{{ o.get_estado_display }}</span>{% endif %}</td>
+            <td>{{ o.modificado_en|date:"d/m/Y H:i" }}<br><small>por {{ o.modificado_por|default:"—" }}</small></td>
+            <td class="acciones">
+                {% if o.estado != "habilitado" %}
+                <form method="post" action="{% url 'organizadores:habilitar' o.pk %}">{% csrf_token %}<button type="submit">Habilitar</button></form>
+                {% endif %}
+                {% if o.estado != "inhabilitado" %}
+                <form method="post" action="{% url 'organizadores:inhabilitar' o.pk %}">{% csrf_token %}<button type="submit" class="boton-peligro">{% if o.estado == "pendiente" %}Rechazar{% else %}Inhabilitar{% endif %}</button></form>
+                {% endif %}
+            </td>
+        </tr>
+    {% empty %}
+        <tr><td colspan="6">No hay organizadores en esta vista.</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+</div>
+{% include "includes/paginacion.html" %}
+{% endblock %}
